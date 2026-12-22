@@ -1,0 +1,29 @@
+---
+// Volver arriba. Tiene forma de portal y aparece tras la primera pantalla, fuera de la escena de portada.
+---
+
+<a class="subir" href="#" aria-label="Volver al principio de la página">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5" /></svg>
+</a>
+
+<style>
+  .subir {
+    position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 90;
+    width: 44px; height: 54px; display: grid; place-items: center; padding-top: 6px;
+    border: 1.5px solid var(--gold); border-radius: 22px 22px 3px 3px;
+    background: var(--navy); color: var(--gold-soft);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s, background 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  :global(body:not(.en-portales)) .subir.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  /* Al pasar por encima, la puerta se enciende */
+  .subir:is(:hover, :focus-visible) { background: linear-gradient(#FFF1CC, #D9B872); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .subir { transition: none; } }
+</style>
+
+<script>
+  const up = document.querySelector('.subir')!;
+  const update = () => up.classList.toggle('on', scrollY > innerHeight);
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>

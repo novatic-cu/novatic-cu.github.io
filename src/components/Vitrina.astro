@@ -1,0 +1,114 @@
+---
+// Productos. Los destacados llevan su propio dibujo; el resto, tarjetas sobrias.
+import { getContent, getProducts, asset, mailto } from '../lib/content';
+import SectionHead from './SectionHead.astro';
+import ProductCard from './ProductCard.astro';
+import StatusBadge from './StatusBadge.astro';
+interface Props {
+  /** false cuando la página ya tiene su propio título. */
+  heading?: boolean;
+}
+const { heading = true } = Astro.props;
+const { sections, contact } = await getContent();
+const head = sections.products;
+const products = await getProducts();
+const featured = products.filter((p) => p.data.featured);
+const others = products.filter((p) => !p.data.featured);
+// Dibujo de un código QR (decorativo, no se puede escanear): módulos sueltos fuera de las tres esquinas.
+const qr = Array.from({ length: 13 * 13 }, (_, k) => [k % 13, Math.floor(k / 13)])
+  .filter(([x, y]) => !((x < 5 && y < 5) || (x > 7 && y < 5) || (x < 5 && y > 7)) && (x * 7 + y * 11 + x * y * 3) % 5 < 2)
+  .map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('');
+---
+
+<section class="section section-alt vitrina" id="productos">
+  <div class="container">
+    {heading && <SectionHead kicker={head.kicker} title={head.title} subtitle={head.subtitle} />}
+    {featured.map((p) => (
+      <article class="ruta">
+        <div class="ruta-texto">
+          <StatusBadge status={p.data.status} dark />
+          <h3><a href={asset(`/productos/${p.id}/`)}>{p.data.name}</a></h3>
+          <p>{p.data.summary}</p>
+          <div class="hero-ctas">
+            {p.data.ctaLabel && p.data.ctaSubject && <a class="btn btn-primary" href={mailto(contact.email, p.data.ctaSubject)}>{p.data.ctaLabel}</a>}
+            <a class="btn btn-ghost" href={asset(`/productos/${p.id}/`)}>Ver más</a>
+          </div>
+        </div>
+        {p.id === 'novafit' && (
+          <svg class="telefonos" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="trazo" pathLength="1" d="M286 240H398" />
+            <g transform="translate(112 62) rotate(-5 87 178)">
+              <rect width="174" height="356" rx="24" fill="#16283F" stroke="#38526F" stroke-width="4" />
+              <rect x="24" y="86" width="126" height="126" rx="8" fill="#FFF6DD" />
+              <g transform="translate(35 97) scale(8)" fill="#0A1420">
+                <path d={qr} />
+                {[[0, 0], [8, 0], [0, 8]].map(([x, y]) => <path fill-rule="evenodd" d={`M${x} ${y}h5v5h-5zM${x + 1} ${y + 1}v3h3v-3zM${x + 1.75} ${y + 1.75}h1.5v1.5h-1.5z`} />)}
+              </g>
+              <path d="M24 46H96M24 246H150M24 274H118" stroke="#38526F" stroke-width="9" stroke-linecap="round" />
+            </g>
+            <g transform="translate(392 62) rotate(5 87 178)">
+              <rect width="174" height="356" rx="24" fill="#16283F" stroke="#38526F" stroke-width="4" />
+              <path d="M24 46H110" stroke="#38526F" stroke-width="9" stroke-linecap="round" />
+              {[0, 1, 2, 3].map((k) => (
+                <g transform={`translate(24 ${88 + k * 58})`}>
+                  <circle cx="15" cy="15" r="15" fill="#2F4866" />
+                  <path d="M44 9H98M44 24H78" stroke="#38526F" stroke-width="7" stroke-linecap="round" />
+                  <path class="visto-bueno" style={`--k:${k}`} d="M108 16l7 7l13 -15" fill="none" stroke="#D9C89C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              ))}
+            </g>
+          </svg>
+        )}
+        {p.id === 'novasend' && (
+          <svg class="mapa" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="calles" fill="none">
+              <path d="M-20 90L660 30M-20 190L660 130M-20 290L660 230M-20 390L660 330M-20 490L660 430M60 -20L110 500M180 -20L230 500M300 -20L350 500M420 -20L470 500M540 -20L590 500" />
+            </g>
+            <path class="trazo" pathLength="1" d="M96 380L216 369L197 170L436 149L455 348L575 337" />
+            <circle class="punto" cx="96" cy="380" r="9" />
+            <g class="llegada"><circle cx="575" cy="337" r="22" /><circle cx="575" cy="337" r="9" /></g>
+          </svg>
+        )}
+      </article>
+    ))}
+    <div class="products-row">{others.map((p) => <ProductCard entry={p} />)}</div>
+  </div>
+</section>
+
+<style>
+  .ruta { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; margin-bottom: 24px; background: var(--ink); color: #fff; overflow: hidden; }
+  .ruta-texto { position: relative; z-index: 1; padding: 64px 0 64px 56px; }
+  .ruta h3 { margin: 26px 0 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5vw, 68px); line-height: 1; }
+  .ruta p { margin-bottom: 32px; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); max-width: 38ch; }
+  .ruta svg { width: 100%; height: 100%; min-height: 300px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+  /* El segundo destacado va al revés, para que no sean dos bloques iguales */
+  @media (min-width: 861px) {
+    .ruta:nth-of-type(even) { grid-template-columns: 1.15fr 1fr; }
+    .ruta:nth-of-type(even) .ruta-texto { order: 1; padding: 64px 56px 64px 0; }
+    .ruta:nth-of-type(even) svg { transform: scaleX(-1); }
+    .ruta .telefonos { -webkit-mask-image: none; mask-image: none; }
+  }
+  .visto-bueno { opacity: 0; }
+  .ruta.visto .visto-bueno { opacity: 1; transition: opacity 0.35s calc(1.3s + var(--k) * 0.18s); }
+  .ruta:has(.telefonos).visto .trazo { transition-duration: 1.2s; }
+  .calles { stroke: #22384F; stroke-width: 10; }
+  .trazo { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .punto, .llegada circle:last-child { fill: var(--gold-soft); }
+  .llegada circle:first-child { fill: none; stroke: var(--gold-soft); stroke-width: 2; }
+  .llegada { opacity: 0; }
+  .ruta.visto .trazo { stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(0.6, 0, 0.2, 1); }
+  .ruta.visto .llegada { opacity: 1; transition: opacity 0.5s 2s; }
+  @media (max-width: 860px) {
+    .ruta { grid-template-columns: 1fr; }
+    .ruta-texto { padding: 40px 28px 12px; }
+    .ruta svg { min-height: 0; height: 240px; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .trazo { stroke-dashoffset: 0; } .llegada, .visto-bueno { opacity: 1; } .ruta * { transition: none !important; } }
+</style>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+  }, { threshold: 0.45 });
+  document.querySelectorAll('.ruta').forEach((el) => io.observe(el));
+</script>

@@ -1,0 +1,79 @@
+---
+// Portada, compromisos y frase del fundador, bajo un farol que sube de luz.
+import { getContent } from '../lib/content';
+interface Props {
+  /** Color de la sección anterior, para que los arcos encajen. */
+  from?: string;
+}
+const { from = 'var(--paper-2)' } = Astro.props;
+const { values, quote } = await getContent();
+---
+
+<section class="garantias" id="por-que">
+  <svg class="arqueria" aria-hidden="true" width="100%" height="84">
+    <defs><pattern id="gArcos" width="120" height="84" patternUnits="userSpaceOnUse">
+      <path fill={from} d="M0 -1H120V84H111V62A51 51 0 0 0 9 62V84H0Z" />
+    </pattern></defs>
+    <rect width="100%" height="84" fill="url(#gArcos)" />
+  </svg>
+  <div class="container g-grid">
+    <div class="g-lado">
+      <svg class="farol" viewBox="-150 -10 300 330" aria-hidden="true">
+        <defs><radialGradient id="gHalo"><stop offset="0" stop-color="#F3DDA6" stop-opacity=".8" /><stop offset=".3" stop-color="#B8985A" stop-opacity=".35" /><stop offset="1" stop-color="#B8985A" stop-opacity="0" /></radialGradient></defs>
+        <circle class="halo" cx="0" cy="170" r="150" fill="url(#gHalo)" />
+        <path d="M0 -10V120" stroke="#38526F" stroke-width="3" />
+        <path d="M-34 134H34L22 208H-22Z" fill="#16283F" stroke="#38526F" stroke-width="4" stroke-linejoin="round" />
+        <path class="vidrio" d="M-25 141H25L16 201H-16Z" fill="#FFF1CC" />
+        <path d="M-40 134L0 114L40 134Z" fill="#38526F" /><path d="M0 134V208" stroke="#38526F" stroke-width="3" />
+      </svg>
+      <h2>{values.title}</h2>
+    </div>
+    <ul class="g-lista">
+      {values.items.map((v) => <li class="reveal"><h3>{v.title}</h3><p>{v.desc}</p></li>)}
+    </ul>
+  </div>
+  <figure class="container g-cita reveal">
+    <blockquote>{quote.text}</blockquote>
+    <figcaption>{quote.author}<span>{quote.role}</span></figcaption>
+  </figure>
+</section>
+
+<style>
+  .garantias { position: relative; background: var(--ink); color: #fff; padding-bottom: 150px; }
+  .arqueria { display: block; }
+  .g-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 90px; padding-top: 0; }
+  .g-lado { align-self: start; position: sticky; top: 64px; }
+  .farol { display: block; width: 260px; margin-left: -96px; overflow: visible; }
+  .halo { opacity: var(--luz, 1); } .vidrio { opacity: calc(0.25 + 0.75 * var(--luz, 1)); }
+  .g-lado h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; max-width: 10ch; text-wrap: balance; }
+  .g-lista { list-style: none; padding-top: 120px; }
+  .g-lista li { padding: 40px 0; border-top: 1px solid var(--line-dark); }
+  .g-lista li:first-child { border-top: 0; }
+  .g-lista h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; margin-bottom: 10px; }
+  .g-lista p { font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, 0.76); max-width: 52ch; }
+  .g-cita { margin-top: 110px; }
+  .g-cita blockquote { font-family: var(--serif); font-size: clamp(30px, 4.2vw, 56px); line-height: 1.18; letter-spacing: -0.01em; color: var(--gold-soft); max-width: 24ch; text-wrap: pretty; }
+  .g-cita figcaption { margin-top: 30px; font-size: 16px; }
+  .g-cita span { display: block; color: rgba(255, 255, 255, 0.65); }
+  @media (max-width: 860px) {
+    .garantias { padding-bottom: 100px; }
+    .g-grid { grid-template-columns: 1fr; gap: 20px; }
+    .g-lado { position: static; }
+    .farol { width: 200px; margin-left: -66px; }
+    .g-lista { padding-top: 20px; }
+    .g-lista li { padding: 28px 0; }
+    .g-cita { margin-top: 60px; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.garantias')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const t = (innerHeight * 0.75 - box.getBoundingClientRect().top) / (innerHeight * 0.9);
+      box.style.setProperty('--luz', Math.min(1, Math.max(0, t)).toFixed(3));
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

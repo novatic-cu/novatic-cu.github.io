@@ -17,7 +17,6 @@ const single = <T extends z.ZodType>(name: string, schema: T) =>
   });
 
 const link = z.object({ label: z.string(), href: z.string() });
-const stat = z.object({ value: z.string(), label: z.string() });
 const sectionHead = { kicker: z.string(), title: z.string() };
 
 /** Estados que puede mostrar el sitio. `desarrollo` y `planificado` existen solo para guardar datos ocultos. */
@@ -51,10 +50,9 @@ export const collections = {
       ctaPrimaryHref: z.string(),
       ctaSecondary: z.string(),
       ctaSecondaryHref: z.string(),
-      image: z.string(),
-      imageAlt: z.string(),
-      badge: z.object({ label: z.string(), value: z.string() }),
-      stats: z.array(stat),
+      /** Paradas de la calle: qué necesita el cliente y con qué servicios (nombre del archivo) se resuelve. */
+      groups: z.array(z.object({ title: z.string(), services: z.array(z.string()).min(1) })).length(4),
+      closing: z.string(),
     }),
   ),
   sections: single(
@@ -74,6 +72,18 @@ export const collections = {
       ...sectionHead,
       steps: z.array(z.object({ title: z.string(), desc: z.string() })),
       note: z.string().optional(),
+      /** Propuesta de ejemplo que se completa en la portada; cada parte espera a uno de los cuatro pasos. */
+      proposal: z.object({
+        title: z.string(),
+        subtitle: z.string(),
+        docTitle: z.string(),
+        docTag: z.string(),
+        docAlt: z.string(),
+        need: z.string(),
+        terms: z.array(z.object({ label: z.string(), value: z.string() })).min(1),
+        signatures: z.array(z.string()).length(2),
+        milestones: z.array(z.string()).length(4),
+      }),
     }),
   ),
   quote: single('quote', z.object({ text: z.string(), author: z.string(), role: z.string() })),
@@ -95,7 +105,10 @@ export const collections = {
   contact: single(
     'contact',
     z.object({
+      /** Propuestas y ventas. */
       email: z.string(),
+      /** Clientes que ya trabajan con NOVATIC. */
+      supportEmail: z.string(),
       address: z.string(),
       phone: z.string().optional(),
       whatsapp: z.string().optional(),

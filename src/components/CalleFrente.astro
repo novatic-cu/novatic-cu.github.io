@@ -1,0 +1,76 @@
+---
+// Fachadas, columnas y faroles. Va dentro de un <svg>; solo una vez por página (el resto usa <use href="#calleFrente">).
+import { BAY, WIDTH, X0, buildings, isService, n, opening, range, typeOf } from '../lib/calle';
+---
+
+<defs>
+  <linearGradient id="pSpill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8C987" stop-opacity=".5" />
+    <stop offset="1" stop-color="#B8985A" stop-opacity="0" />
+  </linearGradient>
+  <radialGradient id="pLamp">
+    <stop offset="0" stop-color="#FFF3D0" stop-opacity=".95" />
+    <stop offset=".25" stop-color="#F0CF8A" stop-opacity=".45" />
+    <stop offset="1" stop-color="#F0CF8A" stop-opacity="0" />
+  </radialGradient>
+  <pattern id="pRail" width="12" height="40" patternUnits="userSpaceOnUse">
+    <path d="M6 0V40" stroke="#0A1420" stroke-width="2.5" />
+  </pattern>
+</defs>
+<g id="calleFrente">
+{buildings.map((e) => {
+  const x = e.from * BAY, w = e.n * BAY, own = range(e.from, e.n), tall = e.h > 500;
+  return (
+    <g>
+      <path fill={e.fill} fill-rule="evenodd" d={`M${x} 0V-${e.h}H${x + w}V0Z ${own.map((b) => opening(b, e.arch)).join(' ')}`} />
+      {/* Cornisas */}
+      <rect x={x - 6} y={-e.h - 14} width={w + 12} height="16" fill="#2F4866" />
+      <rect x={x} y={-e.h + 12} width={w} height="4" fill="#0F1E31" opacity=".6" />
+      <rect x={x} y="-384" width={w} height="10" fill="#2F4866" />
+      {!tall && <rect x={x} y={-e.h + 20} width={w} height="28" fill="url(#pRail)" opacity=".55" />}
+      {tall && own.map((b) => {
+        const c = b * BAY + 150, top = -e.h + 42, hh = e.h - 42 - 396;
+        return (
+          <g>
+            <rect x={c - 44} y={top - 8} width="88" height={hh + 8} fill="#2F4866" />
+            <rect x={c - 34} y={top} width="68" height={hh} fill="#0C1928" />
+            {isService(b) && b % 3 !== 1 && <rect style={`opacity:var(--l${b},1)`} x={c - 34} y={top} width="68" height={hh} fill="url(#pDoor)" opacity=".8" />}
+            <path d={`M${c} ${top}v${hh}M${c - 34} ${top + hh * 0.3}h68`} stroke="#1C3049" stroke-width="4" />
+            <rect x={c - 74} y="-424" width="148" height="40" fill="url(#pRail)" />
+            <path d={`M${c - 76} -425h152`} stroke="#0A1420" stroke-width="5" />
+          </g>
+        );
+      })}
+      {/* Columnas: capitel, fuste y basa */}
+      {range(e.from, e.n + 1).map((b) => (
+        <g>
+          <rect x={b * BAY - 26} y={e.arch ? -224 : -306} width="52" height="13" fill="#38526F" />
+          <path d={`M${b * BAY - 9} ${e.arch ? -205 : -287}V-40M${b * BAY + 9} ${e.arch ? -205 : -287}V-40`} stroke="#0F1E31" stroke-width="3" opacity=".5" />
+          <rect x={b * BAY - 26} y="-30" width="52" height="30" fill="#2A4260" />
+        </g>
+      ))}
+    </g>
+  );
+})}
+{/* Bicicleta apoyada en una columna */}
+<g transform="translate(1806 -34)" fill="none" stroke="#07101A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="0" cy="0" r="32" /><circle cx="104" cy="0" r="32" />
+  <path d="M0 0L30 -52H84L52 0H0M30 -52L52 0M84 -52L104 0M84 -52L80 -70H98M30 -52L26 -64M14 -65H38" />
+</g>
+{range(0, n).map((i) => {
+  const c = i * BAY + 150;
+  return (
+    <g>
+      <path d={`M${c} ${typeOf(i) ? -340 : -326}V-304`} stroke="#07101A" stroke-width="3" />
+      <path d={`M${c - 11} -304H${c + 11}L${c + 7} -278H${c - 7}Z`} fill="#07101A" />
+      <g style={`opacity:var(--l${i},1)`}>
+        <path d={opening(i, typeOf(i)).slice(0, -1)} fill="none" stroke="#E8C987" stroke-width="5" stroke-opacity=".75" />
+        <circle cx={c} cy="-290" r="95" fill="url(#pLamp)" />
+        <path d={`M${c - 8} -301H${c + 8}L${c + 5} -281H${c - 5}Z`} fill="#FFF6DD" />
+        <path d={`M${c - 126} 0H${c + 126}L${c + 190} 190H${c - 190}Z`} fill="url(#pSpill)" />
+      </g>
+    </g>
+  );
+})}
+<rect x={X0} y="0" width={WIDTH} height="9" fill="#2F4866" />
+</g>

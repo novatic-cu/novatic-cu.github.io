@@ -1,0 +1,37 @@
+{
+  "order": 0,
+  "featured": true,
+  "public": true,
+  "status": "proximamente",
+  "name": "NOVAFit",
+  "tagline": "Su gimnasio, completo, en el teléfono.",
+  "summary": "Lleve miembros, cobros, asistencia y rutinas desde su teléfono, sin servidor y sin internet. Sus profes y miembros se conectan con un código QR.",
+  "features": [
+    "Miembros, planes y cobros, con aviso de quién debe y cuánto",
+    "Asistencia al escanear el código QR del miembro",
+    "Rutinas y catálogo de ejercicios en español",
+    "Cada profe lleva sus propios alumnos y cobros, en privado",
+    "Todo sigue funcionando sin conexión",
+    "Copia de seguridad cifrada, para restaurar en otro teléfono"
+  ],
+  "howItWorks": [
+    {
+      "title": "Cree su gimnasio",
+      "desc": "Nombre, horario y planes, desde el teléfono."
+    },
+    {
+      "title": "Dé de alta a sus miembros",
+      "desc": "Con nombre y teléfono basta."
+    },
+    {
+      "title": "Conecte a sus profes",
+      "desc": "Escanean un código QR y usted los acepta."
+    },
+    {
+      "title": "Lleve el día a día",
+      "desc": "Entradas, cobros y rutinas, con o sin internet."
+    }
+  ],
+  "ctaLabel": "Pedir acceso anticipado",
+  "ctaSubject": "Acceso anticipado a NOVAFit"
+}

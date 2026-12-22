@@ -1,0 +1,53 @@
+---
+// Contacto, al final de todas las páginas. La misma calle de la portada, al amanecer.
+import { getContent, link, mailto, telHref } from '../lib/content';
+import CalleFija from './CalleFija.astro';
+const { cta, contact } = await getContent();
+---
+
+<section class="amanecer" id="contacto">
+  <div class="cielo" aria-hidden="true"></div>
+  <div class="container a-texto">
+    <h2>{cta.title}</h2>
+    <p>{cta.subtitle}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href={mailto(contact.email, cta.buttonSubject)}>{cta.button}</a>
+      <a class="btn btn-ghost" href={link(cta.secondaryHref)}>{cta.secondary}</a>
+    </div>
+    <dl class="a-datos">
+      <div><dt>Propuestas</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+      <div><dt>Soporte a clientes</dt><dd><a href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a></dd></div>
+      {contact.phone && <div><dt>Teléfono</dt><dd><a href={telHref(contact.phone)}>{contact.phone}</a></dd></div>}
+    </dl>
+  </div>
+  <CalleFija />
+</section>
+
+<style>
+  .amanecer { --calle: clamp(240px, 28.5vw, 46vh); position: relative; min-height: min(100vh, 860px); display: flex; flex-direction: column; background: var(--ink); color: #fff; overflow: hidden; }
+  .cielo { position: absolute; inset: 0; opacity: var(--alba, 1); /* el horizonte se mide desde la calle: el texto nunca cae sobre el dorado */ background: linear-gradient(to top, #F2E3BD 0, #E3C78F calc(var(--calle) * 0.9), #7D8790 calc(var(--calle) * 1.08), #24486F calc(var(--calle) * 1.28), #0F1E31 100%); }
+  .a-texto { position: relative; width: 100%; padding-top: 110px; padding-bottom: 72px; }
+  .a-texto h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6vw, 84px); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .a-texto p { font-size: 18px; line-height: 1.6; margin-bottom: 30px; max-width: 46ch; }
+  .a-texto .btn-ghost { opacity: 1; }
+  .a-datos { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 34px; font-size: 16px; }
+  .a-datos dt { font-size: 14px; color: rgba(255, 255, 255, 0.78); }
+  .a-datos a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .amanecer :global(.calle-fija) { position: relative; display: block; width: 100%; height: var(--calle); margin-top: auto; }
+  .amanecer + :global(.site-footer) { border-top: 0; }
+  @media (max-width: 860px) {
+    .a-texto { padding-top: 90px; }
+  }
+</style>
+
+<script>
+  const dawn = document.querySelector<HTMLElement>('.amanecer')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const t = 1 - dawn.getBoundingClientRect().top / innerHeight;
+      dawn.style.setProperty('--alba', Math.min(1, Math.max(0, (t - 0.25) / 0.65)).toFixed(3));
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

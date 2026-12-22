@@ -1,5 +1,8 @@
 ---
 import { asset } from '../lib/content';
+import { BAY, n, range } from '../lib/calle';
+import CalleFondo from './CalleFondo.astro';
+import CalleFrente from './CalleFrente.astro';
 
 interface Crumb {
   label: string;
@@ -10,11 +13,16 @@ interface Props {
   lead?: string;
   kicker?: string;
   crumbs?: Crumb[];
+  /** Portales encendidos: todos, ninguno o el número de uno, que se ve de cerca. */
+  lit?: 'all' | 'none' | number;
 }
-const { title, lead, kicker, crumbs = [] } = Astro.props;
+const { title, lead, kicker, crumbs = [], lit = 'all' } = Astro.props;
+const close = typeof lit === 'number';
+const lights = range(0, n).map((i) => `--l${i}:${lit === 'all' || lit === i ? 'var(--on)' : 0}`).join(';');
+const viewBox = close ? `${lit * BAY + 150 - 360} -470 720 560` : '-600 -620 3600 680';
 ---
 
-<section class="page-hero">
+<section class:list={['page-hero', { 'page-hero--close': close }]}>
   <div class="container">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Ruta de navegación">
@@ -31,4 +39,25 @@ const { title, lead, kicker, crumbs = [] } = Astro.props;
     <h1 class="page-title">{title}</h1>
     {lead && <p class="page-lead">{lead}</p>}
   </div>
+  <svg class="page-street" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" style={lights} aria-hidden="true">
+    {/* La pared se acerca al centro del portal enfocado, igual que en la portada */}
+    <g transform={close ? `translate(${(lit * BAY + 150) * 0.12} -18) scale(.88)` : 'translate(36 -4.5) scale(.97)'}><CalleFondo /></g>
+    <rect x="-1200" y="0" width="4800" height="200" fill="#0A1420" />
+    <CalleFrente />
+  </svg>
 </section>
+
+<style is:global>
+  @property --on { syntax: '<number>'; inherits: true; initial-value: 1; }
+  @keyframes encender { from { --on: 0; } }
+  .page-street { display: block; width: 100%; height: clamp(170px, 18.9vw, 420px); animation: encender 1.1s 0.25s ease-out backwards; }
+  @media (min-width: 861px) {
+    .page-hero--close { min-height: 540px; padding-bottom: 90px; display: flex; align-items: center; overflow: hidden; }
+    .page-hero--close::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgba(10, 20, 32, 0.92) 35%, transparent); pointer-events: none; }
+    .page-hero--close > .container { position: relative; z-index: 1; width: 100%; }
+    .page-hero--close :is(.page-title, .page-lead) { max-width: 46%; }
+    .page-hero--close .page-street { position: absolute; right: 0; bottom: 0; width: 54%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+  }
+  @media (max-width: 860px) { .page-hero--close .page-street { height: 300px; } }
+  @media (prefers-reduced-motion: reduce) { .page-street { animation: none; } }
+</style>

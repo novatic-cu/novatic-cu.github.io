@@ -1,0 +1,13 @@
+---
+// Copia quieta de la calle. Reutiliza el dibujo de la página, así que casi no pesa.
+interface Props {
+  viewBox?: string;
+}
+const { viewBox = '0 -620 2400 680' } = Astro.props;
+---
+
+<svg class="calle-fija" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g transform="translate(36 -4.5) scale(.97)"><use href="#calleFondo" /></g>
+  <rect x="-1200" y="0" width="4800" height="200" fill="#0A1420" />
+  <use href="#calleFrente" />
+</svg>

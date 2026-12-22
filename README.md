@@ -39,7 +39,6 @@ Hoy el sitio pide a los buscadores que **no lo indexen** (`"indexable": false` e
 2. Compilar con `SITE_URL=https://su-dominio` (canónicas, sitemap y Open Graph usan ese dominio).
 3. Revisar los textos legales (`src/content/legal/*.md`, marcados `draft: true`) y quitar `draft` cuando estén revisados.
 4. Confirmar el correo de contacto y añadir teléfono o WhatsApp en `contact.json` (son opcionales).
-5. Sustituir `public/images/hero.svg` (imagen provisional).
 
 ## Despliegue
 

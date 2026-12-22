@@ -1,4 +1,5 @@
 ---
+import Subir from '../components/Subir.astro';
 import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/sections.css';
@@ -24,6 +25,10 @@ const jsonLd = {
   url: Astro.site?.href,
   logo: abs('/icon-512.png'),
   email: contact.email,
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'sales', email: contact.email },
+    { '@type': 'ContactPoint', contactType: 'customer support', email: contact.supportEmail },
+  ],
   areaServed: 'Worldwide',
   address: { '@type': 'PostalAddress', addressLocality: 'Ciego de Ávila', addressCountry: 'CU' },
 };
@@ -56,6 +61,7 @@ const jsonLd = {
   </head>
   <body>
     <slot />
+    <Subir />
     <script>
       const header = document.getElementById('siteHeader');
       const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
@@ -72,6 +78,7 @@ const jsonLd = {
       document.getElementById('mobileNav')?.addEventListener('click', (e) => {
         if ((e.target as HTMLElement).closest('a')) setMenu(false);
       });
+      document.querySelector('.header-contact')?.addEventListener('click', () => setMenu(false));
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') setMenu(false);
       });

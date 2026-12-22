@@ -19,5 +19,41 @@
       "desc": "Entregamos por hitos, verificables contra lo acordado, y damos soporte después."
     }
   ],
-  "note": "Las capacitaciones y los despliegues se cobran aparte."
+  "note": "Las capacitaciones y los despliegues se cobran aparte.",
+  "proposal": {
+    "title": "Usted firma sabiendo qué recibe.",
+    "subtitle": "Cuatro pasos. Ninguno empieza sin que el anterior esté por escrito.",
+    "docTitle": "Propuesta",
+    "docTag": "Ejemplo",
+    "docAlt": "Ejemplo de propuesta: alcance, plazos, cobro y aceptación por escrito, firmada por las dos partes y entregada por hitos.",
+    "need": "Lo que su empresa necesita",
+    "terms": [
+      {
+        "label": "Alcance",
+        "value": "Qué se entrega y qué no"
+      },
+      {
+        "label": "Plazos",
+        "value": "Una fecha para cada hito"
+      },
+      {
+        "label": "Cobro",
+        "value": "La modalidad acordada"
+      },
+      {
+        "label": "Aceptación",
+        "value": "El criterio de cada entrega"
+      }
+    ],
+    "signatures": [
+      "Su empresa",
+      "NOVATIC"
+    ],
+    "milestones": [
+      "Hito 1",
+      "Hito 2",
+      "Entrega",
+      "Soporte"
+    ]
+  }
 }

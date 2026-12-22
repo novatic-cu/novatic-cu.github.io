@@ -50,38 +50,8 @@
   color: var(--text-soft);
 }
 .avail--on-dark { color: rgba(255, 255, 255, 0.7); }
-.quote-section { padding: 110px 0; }
-.quote-role { color: var(--text-soft); }
 
 /* ---------- Ofertas de servicio ---------- */
-.offers {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-}
-.offer {
-  display: flex; flex-direction: column;
-  padding: 40px 34px;
-  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  transition: background 0.3s var(--ease);
-}
-.offer:hover { background: rgba(184, 152, 90, 0.06); }
-.offer-tag {
-  margin-bottom: 20px;
-  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
-  color: var(--gold-ink);
-}
-.offer-name { margin-bottom: 14px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; }
-.offer-name a { color: inherit; }
-.offer-summary { margin-bottom: 22px; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
-.offer-includes { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-.offer-includes li { display: flex; gap: 12px; font-size: 14px; line-height: 1.5; }
-.offer-includes li::before { content: ""; flex: none; width: 12px; height: 1px; margin-top: 0.75em; background: var(--gold); }
-.offer-foot {
-  margin-top: auto; padding-top: 20px;
-  display: flex; flex-direction: column; gap: 12px;
-  border-top: 1px solid var(--line);
-}
-.offer-billing { font-size: 12.5px; line-height: 1.5; color: var(--text-soft); }
 .offer-more {
   align-self: flex-start;
   font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
@@ -91,21 +61,6 @@
 }
 .offer-more:hover { text-decoration-color: currentColor; }
 
-.offer--featured {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-content: start;
-  padding: 52px 48px;
-  background: var(--ink); color: #fff;
-}
-.offer--featured:hover { background: var(--ink); }
-.offer--featured .offer-tag { grid-column: 1; color: var(--gold-soft); }
-.offer--featured .offer-name { grid-column: 1; font-size: 40px; }
-.offer--featured .offer-summary { grid-column: 1; color: rgba(255, 255, 255, 0.72); font-size: 16px; }
-.offer--featured .offer-includes { grid-column: 2; grid-row: 1 / 4; margin-bottom: 0; align-self: center; }
-.offer--featured .offer-includes li { color: rgba(255, 255, 255, 0.92); font-size: 15px; }
-.offer--featured .offer-foot { grid-column: 1 / -1; margin-top: 36px; flex-direction: row; justify-content: space-between; align-items: center; border-color: var(--line-dark); }
-.offer--featured .offer-billing { color: rgba(255, 255, 255, 0.65); }
-.offer--featured .offer-more { color: #fff; }
 
 /* ---------- Productos ---------- */
 .product {
@@ -148,6 +103,7 @@
 .product--featured .offer-more { color: #fff; }
 
 .products-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.products-row:has(> :only-child) { grid-template-columns: 1fr; }
 
 /* ---------- Proceso ---------- */
 .steps {
@@ -165,7 +121,8 @@
 .steps--compact .step-title { font-size: 21px; }
 
 /* ---------- Páginas internas ---------- */
-.page-hero { position: relative; padding: 170px 0 90px; background: var(--ink); color: #fff; }
+.page-hero { position: relative; padding-top: 150px; background: linear-gradient(#0A1420, #122640 55%, #2B4463); color: #fff; }
+.page-hero > .container { padding-bottom: 44px; }
 .page-hero .kicker { margin-bottom: 22px; color: var(--gold-soft); }
 .crumbs {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
@@ -229,27 +186,21 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
-  .offers { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 960px) {
-  .detail { grid-template-columns: 1fr; gap: 48px; }
+  .detail { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .detail-aside { position: static; }
-  .offer--featured { grid-template-columns: 1fr; padding: 40px 28px; }
-  .offer--featured .offer-includes { grid-column: 1; grid-row: auto; margin: 8px 0 0; }
-  .offer--featured .offer-foot { flex-direction: column; align-items: flex-start; gap: 14px; }
   .product--featured {
     grid-template-columns: 1fr; padding: 40px 28px;
     grid-template-areas: "head" "title" "tagline" "summary" "features" "pricing" "actions";
   }
   .product--featured .product-title { font-size: 42px; }
   .products-row { grid-template-columns: 1fr; }
-  .page-hero { padding: 140px 0 64px; }
+  .page-hero { padding-top: 120px; }
 }
 @media (max-width: 600px) {
-  .offers, .steps, .steps--compact { grid-template-columns: 1fr; } .option { padding: 24px; } .option-points { grid-template-columns: 1fr; }
-  .offer { padding: 32px 24px; }
-  .offer--featured .offer-name { font-size: 32px; }
+  .steps, .steps--compact { grid-template-columns: 1fr; } .option { padding: 24px; } .option-points { grid-template-columns: 1fr; }
   .step { padding: 28px 24px; }
   .product { padding: 28px 24px; }
 }

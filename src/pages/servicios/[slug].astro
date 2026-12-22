@@ -1,7 +1,8 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ListaServicios from '../../components/ListaServicios.astro';
+import { getGroups } from '../../lib/calle';
 import { asset, getContent, getServices, mailto } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 const { entry, others } = Astro.props;
 const s = entry.data;
 const { contact } = await getContent();
+const door = (await getGroups()).flatMap((g) => g.items).findIndex((x) => x.id === entry.id);
 ---
 
 <PageLayout title={`${s.name} — NOVATIC`} description={s.summary}>
@@ -22,6 +24,7 @@ const { contact } = await getContent();
     kicker={s.brandName}
     title={s.name}
     lead={s.summary}
+    lit={door}
     crumbs={[{ label: 'Servicios', href: asset('/servicios/') }, { label: s.name }]}
   />
   <section class="section">
@@ -95,9 +98,7 @@ const { contact } = await getContent();
   <section class="section section-alt">
     <div class="container">
       <h2 class="mini-title">Otros servicios</h2>
-      <div class="offers">
-        {others.map((o) => <ServiceCard entry={o} />)}
-      </div>
+      <ListaServicios items={others} />
     </div>
   </section>
 </PageLayout>

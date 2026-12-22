@@ -14,7 +14,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 
-<PageLayout title={`${d.title} — NOVATIC`} description={d.description} contact={false}>
+<PageLayout title={`${d.title} — NOVATIC`} description={d.description}>
   <PageHero title={d.title} crumbs={[{ label: d.title }]} />
   <section class="section">
     <div class="container prose-wrap">

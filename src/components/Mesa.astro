@@ -1,0 +1,115 @@
+---
+// Portada, dentro de la casa. La propuesta se completa a medida que avanza el proceso.
+import { getContent } from '../lib/content';
+import SectionHead from './SectionHead.astro';
+import symbol from '../assets/brand/novatic-simbolo-color.svg';
+const { process } = await getContent();
+const doc = process.proposal;
+---
+
+<section class="mesa" id="como-trabajamos">
+  <div class="container">
+    <SectionHead kicker={process.kicker} title={doc.title} subtitle={doc.subtitle} />
+    <div class="mesa-grid">
+      <ol class="mesa-pasos">
+        {process.steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mesa-doc-col">
+        <div class="hoja" data-paso="4" role="img" aria-label={doc.docAlt}>
+          <div aria-hidden="true">
+            <header><img src={symbol.src} alt="" width={symbol.width} height={symbol.height} /><span>{doc.docTitle}</span><small>{doc.docTag}</small></header>
+            <p class="hoja-necesidad" data-d="1">{doc.need}</p>
+            <dl>
+              {doc.terms.map((t, k) => (
+                <div data-d="2" style={`--k:${k}`}><dt>{t.label}</dt><dd>{t.value}</dd></div>
+              ))}
+            </dl>
+            <div class="firmas" data-d="3">
+              <div><svg viewBox="0 0 160 50"><path pathLength="1" d="M6 36C22 4 34 6 30 28S48 42 58 20s14 2 10 14 18 4 26-8 12 6 22 4 20-10 38-12" /></svg><span>{doc.signatures[0]}</span></div>
+              <div><svg viewBox="0 0 160 50"><path pathLength="1" d="M8 40L24 8L40 38L52 12C60 4 66 30 58 34S84 30 92 20s8 14 20 10 22-14 42-8" /></svg><span>{doc.signatures[1]}</span></div>
+            </div>
+            <ul class="hitos" data-d="4">
+              {doc.milestones.map((h, k) => <li style={`--k:${k}`}><i></i>{h}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    {process.note && <p class="section-note">{process.note}</p>}
+  </div>
+</section>
+
+<style>
+  .mesa { padding: 90px 0 130px; background: var(--paper); }
+  .mesa-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 90px; }
+  .mesa-pasos { list-style: none; }
+  .mesa-pasos li { min-height: 52vh; padding-top: 12vh; }
+  .mesa-pasos h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; margin-bottom: 12px; }
+  .mesa-pasos p { font-size: 18px; line-height: 1.6; color: var(--text-soft); max-width: 36ch; }
+  .mesa-doc-col { position: relative; }
+  .hoja {
+    position: sticky; top: max(96px, calc(50vh - 290px)); padding: 44px 46px 38px;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(15, 30, 49, 0.35);
+  }
+  .hoja header { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 2px solid var(--navy); }
+  .hoja header img { height: 34px; width: auto; }
+  .hoja header span { font-family: var(--serif); font-size: 28px; line-height: 1; }
+  .hoja header small { margin-left: auto; font-size: 13px; color: var(--text-soft); }
+  .hoja-necesidad { margin: 22px 0 10px; font-family: var(--serif); font-size: 22px; }
+  .hoja dl > div { display: grid; grid-template-columns: 110px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .hoja dt { font-weight: 600; }
+  .hoja dd { color: var(--text-soft); }
+  .firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 20px; font-size: 13px; color: var(--text-soft); }
+  .firmas svg { display: block; width: 100%; height: 50px; border-bottom: 1px solid var(--text); margin-bottom: 6px; }
+  .firmas path { fill: none; stroke: #1F4E8C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; }
+  .hitos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; font-size: 13px; }
+  .hitos li { position: relative; padding-top: 22px; }
+  .hitos li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 1px; background: var(--gold); }
+  .hitos li:last-child::before { right: auto; width: 0; }
+  .hitos i { position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); }
+
+  /* Cada parte espera su paso */
+  [data-d] { transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(var(--k, 0) * 90ms); }
+  .firmas path { transition: stroke-dashoffset 1.1s ease-in-out; }
+  .firmas div + div path { transition-delay: 0.5s; }
+  .hitos i { transition: transform 0.4s var(--ease); transition-delay: calc(var(--k) * 140ms); }
+  .hoja:is([data-paso="0"]) [data-d="1"],
+  .hoja:is([data-paso="0"], [data-paso="1"]) [data-d="2"],
+  .hoja:is([data-paso="0"], [data-paso="1"], [data-paso="2"]) [data-d="3"],
+  .hoja:not([data-paso="4"]) [data-d="4"] { opacity: 0; transform: translateY(8px); }
+  .hoja:is([data-paso="0"], [data-paso="1"], [data-paso="2"]) .firmas path { stroke-dashoffset: 1; }
+  .hoja:not([data-paso="4"]) .hitos i { transform: scale(0); }
+
+  @media (max-width: 860px) {
+    .mesa { padding: 70px 0 90px; }
+    .mesa-grid { grid-template-columns: 1fr; gap: 48px; }
+    .mesa-pasos li { min-height: 0; padding: 22px 0; border-top: 1px solid var(--line); }
+    .hoja { position: static; padding: 28px 22px 24px; }
+    .hoja dl > div { grid-template-columns: 96px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mesa * { transition: none !important; } }
+</style>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>('.hoja')!;
+  const steps = [...document.querySelectorAll<HTMLElement>('.mesa-pasos li')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const narrow = matchMedia('(max-width: 860px)');
+    const update = () => {
+      // en móvil la hoja va debajo de los pasos: se completa según entra en pantalla
+      const n = narrow.matches
+        ? Math.max(0, Math.min(4, Math.floor((innerHeight * 0.9 - sheet.getBoundingClientRect().top) / (sheet.offsetHeight / 4.6))))
+        : steps.filter((s) => s.querySelector('h3')!.getBoundingClientRect().top < innerHeight * 0.68).length;
+      sheet.dataset.paso = String(n);
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

@@ -1,29 +1,40 @@
 {
   "kicker": "Ciego de Ávila · Cuba",
-  "title": "Servicios tecnológicos y software para empresas.",
-  "subtitle": "Desarrollo a medida, infraestructura, redes, marca y soporte. Un solo proveedor, con propuesta por escrito y entrega por hitos.",
+  "title": "Su empresa no debería detenerse por la tecnología.",
+  "subtitle": "Un solo proveedor para su software, su infraestructura y su soporte. Todo por escrito: alcance, plazos y entregas.",
   "ctaPrimary": "Solicitar propuesta",
   "ctaPrimaryHref": "#contacto",
   "ctaSecondary": "Ver servicios",
   "ctaSecondaryHref": "/servicios/",
-  "image": "/images/hero.svg",
-  "imageAlt": "NOVATIC",
-  "badge": {
-    "label": "Sede",
-    "value": "Ciego de Ávila"
-  },
-  "stats": [
+  "groups": [
     {
-      "value": "8",
-      "label": "Líneas de servicio"
+      "title": "Saber dónde está.",
+      "services": [
+        "diagnostico-tecnologico"
+      ]
     },
     {
-      "value": "Global",
-      "label": "Clientes en cualquier país"
+      "title": "Construir lo que falta.",
+      "services": [
+        "nova-code",
+        "nova-ai"
+      ]
     },
     {
-      "value": "B2B",
-      "label": "Contratos para empresas"
+      "title": "Mantenerlo en marcha.",
+      "services": [
+        "nova-devops",
+        "nova-cloud",
+        "nova-net",
+        "nova-fix"
+      ]
+    },
+    {
+      "title": "Que lo reconozcan.",
+      "services": [
+        "nova-brand"
+      ]
     }
-  ]
+  ],
+  "closing": "Todo encendido, con un solo proveedor."
 }

@@ -1,0 +1,219 @@
+---
+// Escena de portada: la calle agrupa los servicios por lo que necesita un directivo y termina entrando por una puerta.
+import { getContent, link } from '../lib/content';
+import { WIDTH, X0, getGroups, n } from '../lib/calle';
+import CalleFondo from './CalleFondo.astro';
+import CalleFrente from './CalleFrente.astro';
+const { hero } = await getContent();
+const groups = await getGroups();
+---
+
+<section class="portales" id="top" data-n={n} data-x0={X0} data-width={WIDTH} data-groups={groups.map((g) => g.items.length).join()}>
+  <div class="p-stage">
+    <div class="p-floor" aria-hidden="true"></div>
+
+    <svg class="p-layer p-wall" viewBox={`${X0} -800 ${WIDTH} 800`} aria-hidden="true">
+      <CalleFondo />
+    </svg>
+
+    <svg class="p-layer p-front" viewBox={`${X0} -800 ${WIDTH} 800`} aria-hidden="true">
+      <CalleFrente />
+    </svg>
+
+    <div class="container p-copy p-intro">
+      <div class="kicker"><span class="kicker-line"></span><span>{hero.kicker}</span></div>
+      <h1 class="hero-title">{hero.title}</h1>
+      <p class="hero-subtitle">{hero.subtitle}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href={link(hero.ctaPrimaryHref)}>{hero.ctaPrimary}</a>
+        <a class="btn btn-ghost" href={link(hero.ctaSecondaryHref)}>{hero.ctaSecondary}</a>
+      </div>
+    </div>
+
+    <div class="p-signs">
+      {groups.map((g) => (
+        <div class="container p-sign">
+          <h2>{g.title}</h2>
+          <ul>
+            {g.items.map((s) => <li><a href={link(`/servicios/${s.id}/`)}>{s.data.name}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="container p-copy p-outro">
+      <h2 class="hero-title">{hero.closing}</h2>
+    </div>
+    <div class="p-light" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .portales { background: var(--ink); color: #fff; }
+  .p-stage {
+    position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+    background: linear-gradient(#0A1420 0%, #122640 48%, #2B4463 74%, #8A7A5E 92%);
+  }
+  .portales.anim { height: 520vh; }
+  .portales.anim .p-stage { position: sticky; top: 0; }
+  .p-layer { position: absolute; left: 0; top: 0; max-width: none; overflow: visible; transform-origin: 0 0; will-change: transform; }
+  /* Velo superior: el menú se lee aunque pase una ventana encendida por detrás */
+  .p-stage::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(10, 20, 32, 0.94) 35%, transparent); pointer-events: none; }
+  .p-copy { z-index: 1; }
+  .p-floor { position: absolute; inset: 0; background: linear-gradient(#0E1C2D, #0A1420 60%); transform-origin: 0 0; }
+  .p-copy { position: absolute; inset: 0 0 auto; padding-top: clamp(104px, 15vh, 150px); }
+  .p-copy .hero-title { font-size: clamp(36px, min(5.4vw, 9.4vh), 80px); max-width: 17ch; margin-bottom: 20px; text-wrap: balance; }
+  .p-intro .hero-title { max-width: 22ch; }
+  .p-copy .kicker { margin-bottom: 20px; }
+  .p-copy .hero-subtitle { margin-bottom: 28px; color: rgba(255, 255, 255, 0.82); }
+  .p-outro, .p-sign { opacity: 0; visibility: hidden; }
+  .p-sign {
+    position: absolute; inset: auto 0 0; height: 27%; padding-top: 34px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start;
+    transform: translateY(12px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
+  }
+  .p-sign.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0.1s, 0.1s, 0s; }
+  .p-sign h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+  .p-sign ul { list-style: none; }
+  .p-sign li + li { border-top: 1px solid var(--line-dark); }
+  .p-sign a { display: block; padding: 9px 0; font-size: 17px; line-height: 1.4; color: rgba(255, 255, 255, 0.9); transition: color 0.2s; }
+  .p-sign a:hover { color: var(--gold-soft); }
+  .p-light { position: absolute; inset: 0; z-index: 2; background: var(--paper); opacity: 0; pointer-events: none; }
+  @media (max-width: 760px) {
+    .p-sign { height: 36%; grid-template-columns: 1fr; gap: 10px; align-content: start; padding-top: 26px; }
+    .p-sign a { padding: 5px 0; font-size: 16px; }
+    .p-copy .hero-subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 22px; }
+    .p-copy { text-align: center; }
+    .p-copy .hero-title, .p-copy .hero-subtitle { margin-inline: auto; }
+    .p-copy .kicker-line { display: none; }
+    .p-copy .hero-ctas { justify-content: center; gap: 10px; }
+    .p-copy .btn { padding: 14px 15px; font-size: 11.5px; letter-spacing: 0.07em; }
+    .p-sign { text-align: center; }
+  }
+
+  /* La cabecera sigue oscura mientras dura la escena */
+  :global(body.en-portales .site-header.scrolled) { background: transparent; color: #fff; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :global(body.en-portales .site-header .logo-on-dark) { opacity: 1; }
+  :global(body.en-portales .site-header .logo-on-light) { opacity: 0; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.portales')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const stage = $('.p-stage'), floor = $('.p-floor'), intro = $('.p-intro'), outro = $('.p-outro');
+  const wall = $<SVGElement>('.p-wall'), front = $<SVGElement>('.p-front');
+  const signs = [...root.querySelectorAll<HTMLElement>('.p-sign')];
+  const N = Number(root.dataset.n), X0 = Number(root.dataset.x0), WIDTH = Number(root.dataset.width);
+  const lit: number[] = [];
+  const BAY = 300, EYE = 150; // altura de los ojos
+
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const smooth = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+  const sizes = root.dataset.groups!.split(',').map(Number);
+  const starts = sizes.map((_, g) => sizes.slice(0, g).reduce((a, b) => a + b, 0));
+  const light = $('.p-light');
+  const DOOR = 3; // portal por el que se entra
+  const leaves = [...root.querySelectorAll<SVGElement>(`.hojas[data-i="${DOOR}"] use`)];
+  leaves.forEach((el, k) => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = k ? '100% 0' : '0 0'; });
+
+  type Shot = { x: number; s: number; g: number };
+  let W = 0, H = 0, near = 1, far = 1;
+  let shots: [number, Shot][] = [];
+  // tramos en que la cámara está quieta en cada grupo
+  const HOLD = [[0.14, 0.24], [0.31, 0.41], [0.48, 0.58], [0.64, 0.71]];
+  const ALL = [0.79, 0.86];
+
+  function measure() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    const small = W <= 760, g = H * (small ? 0.62 : 0.72);
+    near = g / 470;
+    far = Math.min(near, Math.max(W / (N * BAY + 180), 0.36), (H * 0.36) / 600);
+    for (const l of [wall, front]) { l.style.width = `${WIDTH * near}px`; l.style.height = `${800 * near}px`; }
+
+    const mid = (N * BAY) / 2;
+    let first = { x: Math.min(mid, W / 2 / far - 60), s: far, g: H * 0.93 };
+    if (small) {
+      // en móvil la puerta encendida va al centro y la calle llena el hueco que deja el texto
+      const text = $('.p-intro .hero-ctas'), bottom = text.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+      const g = H * 0.9;
+      first = { x: BAY / 2, s: Math.min(near, Math.max((g - bottom - 28) / 614, 0.42)), g };
+    }
+    const whole = { x: mid, s: far, g: H * 0.93 };
+    const into = near * 4;
+    shots = [[0, first], [0.03, first]];
+    HOLD.forEach(([a, b], k) => {
+      const shot = { x: (starts[k] + sizes[k] / 2) * BAY, s: Math.min(near, Math.max((W * 0.94) / (sizes[k] * BAY), near * 0.5)), g };
+      shots.push([a, shot], [b, shot]);
+    });
+    shots.push([ALL[0], whole], [ALL[1], whole], [1, { x: DOOR * BAY + BAY / 2, s: into, g: H / 2 + 125 * into }]);
+  }
+
+  function shotAt(p: number): Shot {
+    const k = Math.max(1, shots.findIndex(([at]) => at >= p));
+    const [a, A] = shots[k - 1], [b, B] = shots[k];
+    const t = smooth(a, b, p);
+    // la escala se interpola en proporción para que el acercamiento tenga velocidad constante
+    return { x: mix(A.x, B.x, t), s: A.s * Math.pow(B.s / A.s, t), g: mix(A.g, B.g, t) };
+  }
+
+  /** p: 0 portada · 0.14–0.71 cuatro necesidades · 0.79 calle entera · 1 dentro de la casa */
+  function draw(p: number) {
+    const { x: cam, s, g: ground } = shotAt(p);
+    const depth = mix(0.97, 0.86, clamp((s - far) / (near - far || 1))); // de lejos, la pared del fondo casi no se desplaza
+
+    const place = (el: SVGElement, k: number) => {
+      const y = ground - EYE * s + (EYE - 800) * s * k;
+      el.style.transform = `translate(${W / 2 + (X0 - cam) * s * k}px, ${y}px) scale(${(s * k) / near})`;
+    };
+    place(front, 1);
+    place(wall, depth);
+    floor.style.transform = `translateY(${ground - EYE * s * (1 - depth) - 1}px)`;
+
+    HOLD.forEach(([a, b], k) => {
+      const o = k === 0 ? 1 : smooth(a - 0.045, a + 0.01, p);
+      if (lit[k] !== o) for (let i = starts[k]; i < starts[k] + sizes[k]; i++) stage.style.setProperty(`--l${i}`, String(o));
+      lit[k] = o;
+      signs[k].classList.toggle('on', p > a - 0.025 && p < b + 0.025);
+    });
+    const open = 1 - 0.85 * smooth(ALL[1], 0.95, p);
+    leaves.forEach((el) => { el.style.transform = `scaleX(${open})`; });
+    fade(intro, 1 - smooth(0.02, 0.07, p));
+    fade(outro, smooth(0.75, 0.79, p) * (1 - smooth(0.86, 0.89, p)));
+    light.style.opacity = String(smooth(0.92, 0.985, p));
+    document.body.classList.toggle('en-portales', p < 0.96 && root.getBoundingClientRect().bottom > 80);
+  }
+  function fade(el: HTMLElement, o: number) {
+    el.style.opacity = String(o);
+    el.style.visibility = o ? 'visible' : 'hidden';
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = -1, raf = 0, last = 0;
+  const target = () => clamp(-root.getBoundingClientRect().top / (root.offsetHeight - H));
+  function frame(now: number) {
+    const t = target(), dt = last ? now - last : 16;
+    last = now;
+    cur = cur < 0 || Math.abs(t - cur) < 0.0003 ? t : cur + (t - cur) * (1 - Math.exp(-dt / 90));
+    draw(cur);
+    raf = cur === t ? 0 : requestAnimationFrame(frame);
+    if (!raf) last = 0;
+  }
+  function onScroll() {
+    if (still.matches) document.body.classList.toggle('en-portales', root.getBoundingClientRect().bottom > 80);
+    else if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function setup() {
+    root.classList.toggle('anim', !still.matches);
+    measure();
+    if (still.matches) { draw(0.8); fade(outro, 0); fade(intro, 1); } // sin movimiento: calle encendida y fija
+    else { cur = -1; draw(target()); }
+    onScroll();
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', setup);
+  still.addEventListener('change', setup);
+  setup();
+</script>

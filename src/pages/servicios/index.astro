@@ -1,24 +1,37 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ListaServicios from '../../components/ListaServicios.astro';
 import Process from '../../components/Process.astro';
-import { getContent, getServices } from '../../lib/content';
+import { getGroups } from '../../lib/calle';
+import { getContent } from '../../lib/content';
 
-const { sections } = await getContent();
-const head = sections.services;
-const services = await getServices();
+const head = (await getContent()).sections.services;
+const groups = await getGroups();
 ---
 
 <PageLayout title={`${head.kicker} — NOVATIC`} description={head.subtitle}>
-  <PageHero kicker={head.kicker} title={head.title} lead={head.subtitle} crumbs={[{ label: head.kicker }]} />
+  <PageHero title={head.title} lead={head.subtitle} crumbs={[{ label: head.kicker }]} />
   <section class="section">
     <div class="container">
-      <div class="offers">
-        {services.map((s) => <ServiceCard entry={s} />)}
-      </div>
-      <p class="section-note reveal">{head.note}</p>
+      {groups.map((g) => (
+        <div class="necesidad">
+          <h2>{g.title}</h2>
+          <ListaServicios items={g.items} />
+        </div>
+      ))}
+      <p class="section-note">{head.note}</p>
     </div>
   </section>
   <Process />
 </PageLayout>
+
+<style>
+  .necesidad { display: grid; grid-template-columns: 1fr 1.7fr; gap: 64px; padding: 56px 0; border-top: 1px solid var(--line-2); }
+  .necesidad:first-child { padding-top: 0; border-top: 0; }
+  .necesidad h2 { align-self: start; position: sticky; top: 100px; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.015em; max-width: 11ch; }
+  @media (max-width: 860px) {
+    .necesidad { grid-template-columns: 1fr; gap: 18px; padding: 44px 0; }
+    .necesidad h2 { position: static; max-width: none; }
+  }
+</style>

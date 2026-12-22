@@ -1,0 +1,51 @@
+---
+// Pared del fondo: puertas y vitrales. Va dentro de un <svg>; solo una vez por página (el resto usa <use href="#calleFondo">).
+import { BAY, WIDTH, X0, bays, isService, range } from '../lib/calle';
+---
+
+<defs>
+  <radialGradient id="pGlow" cx="50%" cy="42%" r="50%">
+    <stop offset="0" stop-color="#F3DDA6" stop-opacity=".95" />
+    <stop offset=".45" stop-color="#B8985A" stop-opacity=".6" />
+    <stop offset="1" stop-color="#B8985A" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="pDoor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF1CC" />
+    <stop offset="1" stop-color="#D9B872" />
+  </linearGradient>
+  <g id="pLeaf">
+    <rect width="34" height="200" />
+    {range(0, 11).map((k) => <path d={`M5 ${12 + k * 9}H29`} stroke="#3A5270" stroke-width="2" />)}
+    <rect x="5" y="122" width="24" height="62" fill="none" stroke="#3A5270" stroke-width="2" />
+  </g>
+</defs>
+<g id="calleFondo">
+<rect x={X0} y="-420" width={WIDTH} height="420" fill="#101F33" />
+{bays.map((b) => {
+  const c = b * BAY + 150;
+  return (
+    <g>
+      <rect x={b * BAY} y="-46" width={BAY} height="46" fill="#0B1726" />
+      {isService(b) && <rect style={`opacity:var(--l${b},1)`} x={b * BAY - 20} y="-420" width={BAY + 40} height="430" fill="url(#pGlow)" />}
+      <path d={`M${c - 66} 0V-204A66 66 0 0 1 ${c + 66} -204V0Z`} fill="#0A1420" stroke="#2C4360" stroke-width="8" />
+      {isService(b) && (
+        <g style={`opacity:var(--l${b},1)`}>
+          <rect x={c - 60} y="-198" width="120" height="198" fill="url(#pDoor)" />
+          {/* Mediopunto: abanico de cristales */}
+          {range(0, 5).map((k) => {
+            const a = (Math.PI * k) / 5, z = (Math.PI * (k + 1)) / 5;
+            const p = (t: number) => `${c - 60 * Math.cos(t)} ${-204 - 60 * Math.sin(t)}`;
+            return <path d={`M${c} -204L${p(a)}A60 60 0 0 1 ${p(z)}Z`} fill={['#D9A441', '#FFF4DA', '#3F6FA8', '#FFF4DA', '#D9A441'][k]} stroke="#16283F" stroke-width="3" />;
+          })}
+        </g>
+      )}
+      <path d={`M${c - 62} -201H${c + 62}`} stroke="#2C4360" stroke-width="6" />
+      <g class="hojas" data-i={b} fill="#1C3049">
+        <use href="#pLeaf" x={c - 62} y="-200" />
+        <use href="#pLeaf" x={c + 28} y="-200" />
+        {!isService(b) && <rect x={c - 28} y="-197" width="56" height="197" />}
+      </g>
+    </g>
+  );
+})}
+</g>

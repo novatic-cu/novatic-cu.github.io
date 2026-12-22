@@ -1,25 +1,38 @@
 ---
 import { asset, getContent, link } from '../lib/content';
 import BrandLogo from './BrandLogo.astro';
+import CalleFija from './CalleFija.astro';
 const { brand, nav } = await getContent();
+// Logo centrado: el último enlace va a la derecha, junto al botón, para equilibrar los dos lados.
+const left = nav.items.slice(0, -1);
+const right = nav.items.slice(-1);
 ---
 
 <header class="site-header" id="siteHeader">
-  <div class="container header-inner">
-    <a class="brand" href={asset('/')} aria-label={brand.name}>
-      <BrandLogo />
-    </a>
-    <nav class="nav" id="mainNav" aria-label="Principal">
-      {nav.items.map((n) => <a href={link(n.href)}>{n.label}</a>)}
-    </nav>
-    <a class="btn btn-sm btn-primary" href={link(brand.navCtaHref)}>{brand.navCta}</a>
+  <nav class="container header-inner" aria-label="Principal">
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
       <span></span><span></span>
     </button>
-  </div>
+    <div class="nav">
+      {left.map((n) => <a href={link(n.href)}>{n.label}</a>)}
+    </div>
+    <a class="brand" href={asset('/')} aria-label={brand.name}>
+      <BrandLogo />
+    </a>
+    <div class="nav nav--right">
+      {right.map((n) => <a href={link(n.href)}>{n.label}</a>)}
+      <a class="btn btn-sm btn-primary" href={link(brand.navCtaHref)}>{brand.navCta}</a>
+    </div>
+    <a class="header-contact" href={link(right[0].href)} aria-label={right[0].label}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3.5 6.5L12 13l8.5-6.5" /></svg>
+    </a>
+  </nav>
 </header>
 
 <div class="mobile-nav" id="mobileNav">
-  {nav.items.map((n) => <a href={link(n.href)}>{n.label}</a>)}
-  <a class="btn btn-primary" href={link(brand.navCtaHref)}>{brand.navCta}</a>
+  <div class="mobile-links">
+    {nav.items.map((n) => <a href={link(n.href)}>{n.label}</a>)}
+    <a class="btn btn-primary" href={link(brand.navCtaHref)}>{brand.navCta}</a>
+  </div>
+  <CalleFija />
 </div>
