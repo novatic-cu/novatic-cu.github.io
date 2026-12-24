@@ -8,6 +8,7 @@
   "summary": "Para cafeterías, bares y restaurantes. El dependiente toma la orden en el móvil y cada producto llega al momento a la cocina o al bar, por la Wi-Fi del local.",
   "features": [
     "Menú digital con código QR, con el nombre y el logo de su local",
+    "Con el QR de su mesa, el cliente llama al dependiente y ve su cuenta al momento",
     "Órdenes desde el móvil, en la mesa o para llevar",
     "Cada producto llega a su área: cocina, bar o las que usted configure",
     "Si se cae la conexión, el dependiente sigue tomando órdenes nuevas y se envían solas al volver",
