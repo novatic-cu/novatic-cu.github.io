@@ -1,0 +1,28 @@
+{
+  "order": 2,
+  "featured": true,
+  "public": true,
+  "status": "proximamente",
+  "name": "NOVAOrden",
+  "tagline": "De la mesa a la cocina, sin internet.",
+  "summary": "Para cafeterías, bares y restaurantes. El dependiente toma la orden en el móvil y cada producto llega al momento a la cocina o al bar, por la Wi-Fi del local.",
+  "features": [
+    "Menú digital con código QR, con el nombre y el logo de su local",
+    "Órdenes desde el móvil, en la mesa o para llevar",
+    "Cada producto llega a su área: cocina, bar o las que usted configure",
+    "Si se cae la conexión, el dependiente sigue tomando órdenes nuevas y se envían solas al volver",
+    "Registro del cobro, en efectivo o transferencia, y de las incidencias",
+    "Métricas de ventas, menú importado desde Excel y ajuste de precios en bloque",
+    "Acceso según el puesto: administrador, dependiente y elaborador",
+    "Respaldo automático diario mientras la aplicación está encendida"
+  ],
+  "howItWorks": [
+    { "title": "Prepare la PC", "desc": "Una PC con Windows en el local guarda los datos y conecta a todos." },
+    { "title": "Cargue su menú", "desc": "Desde Excel o a mano, con sus áreas y sus precios." },
+    { "title": "Conecte al personal", "desc": "Cada trabajador entra desde su móvil, por la Wi-Fi del local." },
+    { "title": "Tome la orden", "desc": "La cocina y el bar la ven al momento, y usted la cobra al cerrar." }
+  ],
+  "note": "Los móviles toman órdenes nuevas sin conexión. Para cobrar y cerrar órdenes, la PC debe estar encendida.",
+  "ctaLabel": "Pedir acceso anticipado",
+  "ctaSubject": "Acceso anticipado a NOVAOrden"
+}
