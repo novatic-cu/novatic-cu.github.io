@@ -4,6 +4,7 @@ import { getContent, getProducts, asset, mailto } from '../lib/content';
 import SectionHead from './SectionHead.astro';
 import ProductCard from './ProductCard.astro';
 import StatusBadge from './StatusBadge.astro';
+import comanda from '../assets/brand/novaorden-isotipo-blanco.svg';
 interface Props {
   /** false cuando la página ya tiene su propio título. */
   heading?: boolean;
@@ -59,6 +60,26 @@ const qr = Array.from({ length: 13 * 13 }, (_, k) => [k % 13, Math.floor(k / 13)
             </g>
           </svg>
         )}
+        {p.id === 'novaorden' && (
+          <svg class="comanda" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {/* La comanda (símbolo de NOVAOrden) se reparte entre las áreas del local */}
+            <path class="trazo" pathLength="1" d="M262 226H322V122H392" />
+            <path class="trazo" pathLength="1" d="M262 254H322V358H392" />
+            <image href={comanda.src} x="54" y="124" width="232" height="232" />
+            {['Cocina', 'Bar'].map((area, i) => (
+              <g transform={`translate(394 ${28 + i * 236})`}>
+                <rect width="200" height="188" rx="12" fill="#16283F" stroke="#38526F" stroke-width="4" />
+                <text x="22" y="42" fill="#fff" font-size="23">{area}</text>
+                {[0, 1].map((k) => (
+                  <g transform={`translate(22 ${72 + k * 54})`}>
+                    <path d={k ? 'M0 8H70M0 25H44' : 'M0 8H92M0 25H60'} stroke="#38526F" stroke-width="8" stroke-linecap="round" />
+                    <path class="visto-bueno" style={`--k:${i * 2 + k}`} d="M128 16l8 8l15 -17" fill="none" stroke="#D9C89C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+        )}
         {p.id === 'novasend' && (
           <svg class="mapa" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <g class="calles" fill="none">
@@ -86,11 +107,11 @@ const qr = Array.from({ length: 13 * 13 }, (_, k) => [k % 13, Math.floor(k / 13)
     .ruta:nth-of-type(even) { grid-template-columns: 1.15fr 1fr; }
     .ruta:nth-of-type(even) .ruta-texto { order: 1; padding: 64px 56px 64px 0; }
     .ruta:nth-of-type(even) svg { transform: scaleX(-1); }
-    .ruta .telefonos { -webkit-mask-image: none; mask-image: none; }
   }
+  .ruta :is(.telefonos, .comanda) { -webkit-mask-image: none; mask-image: none; }
   .visto-bueno { opacity: 0; }
   .ruta.visto .visto-bueno { opacity: 1; transition: opacity 0.35s calc(1.3s + var(--k) * 0.18s); }
-  .ruta:has(.telefonos).visto .trazo { transition-duration: 1.2s; }
+  .ruta:has(.telefonos, .comanda).visto .trazo { transition-duration: 1.2s; }
   .calles { stroke: #22384F; stroke-width: 10; }
   .trazo { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .punto, .llegada circle:last-child { fill: var(--gold-soft); }
